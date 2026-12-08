@@ -7,6 +7,404 @@
 <title>ESP32 | Project Heat 2.0 </title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+  
+/* ===== HEATBOT: CUTE PURPLE THEME ===== */
+
+#introScreen {
+  background: radial-gradient(
+    circle at center,
+    #30204f 0%,
+    #171329 55%,
+    #090b18 100%
+  );
+  color: #fff;
+}
+
+.heatbot {
+  position: relative;
+  width: 145px;
+  height: 155px;
+  margin: 20px auto;
+  background: linear-gradient(145deg, #e8d5ff, #a879e8);
+  border: 4px solid #f5eaff;
+  border-radius: 48% 48% 42% 42%;
+  box-shadow: 0 0 25px #b77aff, 0 0 60px #8b5cf6;
+  animation: heatbotBounce 1.8s ease-in-out infinite;
+}
+
+.heatbot::before {
+  content: "";
+  position: absolute;
+  width: 48px;
+  height: 15px;
+  background: #d7b8ff;
+  border-radius: 50%;
+  bottom: -13px;
+  left: 45px;
+}
+
+.heatbot .eyes {
+  display: flex;
+  justify-content: center;
+  gap: 27px;
+  padding-top: 52px;
+}
+
+.heatbot .eye {
+  width: 17px;
+  height: 23px;
+  background: #49316f;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff;
+}
+
+.heatbot .mouth {
+  width: 23px;
+  height: 11px;
+  border-bottom: 4px solid #8050a8;
+  border-radius: 50%;
+  margin: 13px auto;
+}
+
+.heatbot .cheek {
+  position: absolute;
+  top: 91px;
+  width: 17px;
+  height: 9px;
+  background: #ff9fca;
+  border-radius: 50%;
+}
+
+.heatbot .cheek.left { left: 20px; }
+.heatbot .cheek.right { right: 20px; }
+
+.heatbot .antenna {
+  position: absolute;
+  width: 5px;
+  height: 24px;
+  background: #d7b8ff;
+  top: -25px;
+  left: 66px;
+  border-radius: 5px;
+}
+
+.heatbot .antenna::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ffb5df;
+  border-radius: 50%;
+  top: -10px;
+  left: -5px;
+  box-shadow: 0 0 12px #ff9fca;
+}
+
+@keyframes heatbotBounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+  
+/* ===== PAYE'S ADORABLE APPEARANCE ===== */
+
+#introScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle, #39245f, #171329 65%, #090b18);
+  color: white;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#introScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.paye-intro {
+  padding: 25px;
+  animation: payeWelcome 1s ease both;
+}
+
+.paye {
+  position: relative;
+  width: 150px;
+  height: 145px;
+  margin: 35px auto 28px;
+  border: 4px solid #f8eaff;
+  border-radius: 48% 48% 43% 43%;
+  background: linear-gradient(145deg, #f0dfff, #b88af2 65%, #9462d8);
+  box-shadow: 0 0 25px #c28aff, 0 0 65px #8955d8;
+  animation: payeFloat 2s ease-in-out infinite;
+}
+
+.paye-antenna {
+  position: absolute;
+  top: -35px;
+  left: 62px;
+  color: #ffb6df;
+  font-size: 25px;
+  animation: payeWiggle 1.5s ease-in-out infinite;
+}
+
+.paye-ear {
+  position: absolute;
+  top: 50px;
+  width: 18px;
+  height: 32px;
+  background: #d6b3ff;
+  border: 3px solid #f8eaff;
+  border-radius: 12px;
+}
+
+.paye-ear.left { left: -17px; }
+.paye-ear.right { right: -17px; }
+
+.paye-face {
+  position: relative;
+  padding-top: 45px;
+}
+
+.paye-eyes {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  color: #53317b;
+  font-size: 25px;
+}
+
+.paye-blush {
+  position: absolute;
+  top: 80px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.paye-blush i {
+  width: 19px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff9fca;
+  box-shadow: 0 0 10px #ff9fca;
+}
+
+.paye-mouth {
+  margin-top: 2px;
+  color: #74459e;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.paye-arm {
+  position: absolute;
+  top: 82px;
+  width: 28px;
+  height: 17px;
+  border-radius: 20px;
+  background: #d6b3ff;
+  border: 2px solid #f8eaff;
+}
+
+.paye-arm.left {
+  left: -23px;
+  transform: rotate(25deg);
+}
+
+.paye-arm.right {
+  right: -26px;
+  top: 58px;
+  width: 30px;
+  height: 30px;
+  color: #ffb6df;
+  font-size: 22px;
+  text-align: center;
+  line-height: 27px;
+  animation: payeWave .7s ease-in-out infinite alternate;
+  transform-origin: bottom left;
+}
+
+.paye-feet {
+  position: absolute;
+  bottom: -16px;
+  left: 35px;
+  right: 35px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.paye-feet i {
+  width: 25px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9c6bd7;
+  border: 3px solid #f8eaff;
+}
+
+.paye-intro h1 {
+  color: #e6c8ff;
+  font-size: 36px;
+  margin: 18px 0 8px;
+  text-shadow: 0 0 18px #b77aff;
+}
+
+.paye-intro p {
+  color: #e4d7f5;
+}
+
+.paye-loading {
+  margin-top: 25px;
+  color: #c9a9f3;
+  font-size: 13px;
+}
+
+.paye-spinner {
+  width: 23px;
+  height: 23px;
+  margin: 13px auto;
+  border: 3px solid #604581;
+  border-top-color: #e5c7ff;
+  border-radius: 50%;
+  animation: payeSpin .8s linear infinite;
+}
+
+#skipIntro {
+  margin-top: 15px;
+  padding: 11px 25px;
+  border: 1px solid #d7b8ff;
+  border-radius: 30px;
+  color: white;
+  background: #8757bd;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a879e8;
+}
+
+@keyframes payeFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes payeWave {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(35deg); }
+}
+
+@keyframes payeWiggle {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes payeSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes payeWelcome {
+  from { opacity: 0; transform: translateY(25px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ===== PAYE DASHBOARD COMPANION ===== */
+
+#payeCompanion {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+#payeMessage {
+  max-width: 190px;
+  padding: 11px 14px;
+  margin-bottom: 65px;
+  border: 1px solid #c9a4ff;
+  border-radius: 17px 17px 17px 4px;
+  background: #281c40;
+  color: #f0ddff;
+  font-size: 12px;
+  box-shadow: 0 0 15px #8e5acb66;
+}
+
+.paye-walk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: payeStroll 7s ease-in-out infinite alternate;
+}
+
+.paye-mini {
+  position: relative;
+  width: 65px;
+  height: 66px;
+  border: 3px solid #f4e5ff;
+  border-radius: 46% 46% 42% 42%;
+  background: linear-gradient(145deg, #efdfff, #a875e5);
+  box-shadow: 0 0 20px #b77aff;
+  animation: payeMiniBounce .65s ease-in-out infinite alternate;
+  text-align: center;
+}
+
+.mini-antenna {
+  position: absolute;
+  top: -19px;
+  left: 25px;
+  color: #ffacd8;
+  font-size: 16px;
+}
+
+.mini-eyes {
+  margin-top: 21px;
+  color: #51316f;
+  font-size: 13px;
+}
+
+.mini-cheeks {
+  margin-top: -1px;
+  color: #ff9fca;
+  font-size: 9px;
+}
+
+.mini-mouth {
+  margin-top: -4px;
+  color: #74459e;
+  font-size: 13px;
+}
+
+.paye-name {
+  margin-top: 7px;
+  color: #d8b8ff;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+@keyframes payeStroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(90px); }
+}
+
+@keyframes payeMiniBounce {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-7px) rotate(4deg); }
+}
+
+@media (max-width: 600px) {
+  #payeCompanion {
+    bottom: 10px;
+    left: 8px;
+  }
+}
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -110,7 +508,41 @@ footer{
 </style>
 </head>
 
-<body>
+<body> 
+
+<!-- PAYE: PROJECT HEAT 2.0 MASCOT -->
+<div id="introScreen">
+  <div class="paye-intro">
+    <div class="paye">
+      <div class="paye-antenna">♥</div>
+      <div class="paye-ear left"></div>
+      <div class="paye-ear right"></div>
+
+      <div class="paye-face">
+        <div class="paye-eyes">
+          <span>✦</span>
+          <span>✦</span>
+        </div>
+        <div class="paye-blush">
+          <i></i><i></i>
+        </div>
+        <div class="paye-mouth">ᴗ</div>
+      </div>
+
+      <div class="paye-arm left"></div>
+      <div class="paye-arm right">♡</div>
+      <div class="paye-feet"><i></i><i></i></div>
+    </div>
+
+    <h1>Hi! I'm Paye! 💜</h1>
+    <p>Your little  climate companion.</p>
+    <div class="paye-loading">Getting your classroom data ready...</div>
+    <div class="paye-spinner"></div>
+    <button id="skipIntro">Let's go! ✨</button>
+  </div>
+</div>
+
+  
 <div class="container">
 
 <header>
@@ -297,6 +729,37 @@ async function refreshDashboard(){
 
     const category=classify(heat,latest.field5);
 
+  
+// ===== PAYE'S HEAT INDEX REACTIONS =====
+const payeMessage = document.getElementById("payeMessage");
+const payeEyes = document.querySelector(".mini-eyes");
+const payeMouth = document.querySelector(".mini-mouth");
+
+if (category === 0) {
+  payeMessage.textContent = "Yay! it feels so comfortable! 💜";
+  payeEyes.textContent = "✦　✦";
+  payeMouth.textContent = "ᴗ";
+}
+else if (category === 1) {
+  payeMessage.textContent = "init-init na mahal, inom daghang tubig! 💧";
+  payeEyes.textContent = "•　•";
+  payeMouth.textContent = "o";
+}
+else if (category === 2) {
+  payeMessage.textContent = "Ooh! Kainit ba! amping mahal 🌸";
+  payeEyes.textContent = "◕　◕";
+  payeMouth.textContent = "﹏";
+}
+else if (category >= 3) {
+  payeMessage.textContent = "Oh no! init na kaayo! Please take precautions! 💗";
+  payeEyes.textContent = "×　×";
+  payeMouth.textContent = "﹏";
+}
+else {
+  payeMessage.textContent = "Waiting for classroom readings... 💜";
+}
+
+
     document.getElementById("temperature").textContent=temp.toFixed(2);
     document.getElementById("humidity").textContent=hum.toFixed(2);
     document.getElementById("heatIndex").textContent=
@@ -342,11 +805,48 @@ async function refreshDashboard(){
     connection.style.borderColor="#a94b58";
     message.textContent=error.message;
     message.className="error";
+    
+payeMessage.textContent = "Oops! nawalang signal. hulat rako diri! 💜";
+payeEyes.textContent = "•　•";
+payeMouth.textContent = "﹏";
+
   }
 }
+
+  
+// ===== PAYE INTRODUCTION =====
+const payeIntro = document.getElementById("introScreen");
+const payeSkip = document.getElementById("skipIntro");
+
+function closePayeIntro() {
+  payeIntro.classList.add("hide");
+}
+
+payeSkip.addEventListener("click", closePayeIntro);
+
+// Automatically reveal the dashboard after 5 seconds
+setTimeout(closePayeIntro, 5000);
+
 
 refreshDashboard();
 setInterval(refreshDashboard,REFRESH_INTERVAL);
 </script>
+
+  
+<!-- PAYE: DASHBOARD COMPANION -->
+<div id="payeCompanion">
+  <div id="payeMessage">Hi again! Let's check the classroom! 💜</div>
+
+  <div class="paye-walk">
+    <div class="paye-mini">
+      <div class="mini-antenna">♥</div>
+      <div class="mini-eyes">✦　✦</div>
+      <div class="mini-cheeks">●　●</div>
+      <div class="mini-mouth">ᴗ</div>
+    </div>
+    <span class="paye-name">Paye ♡</span>
+  </div>
+</div>
+
 </body>
 </html>
