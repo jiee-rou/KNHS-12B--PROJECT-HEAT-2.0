@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 | Project Heat 2.0 </title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:28px;
+  color:#e8f4ff;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#142b50 0,transparent 35%),
+    radial-gradient(circle at 90% 80%,#251747 0,transparent 35%),
+    #070d19;
+}
+.container{max-width:1250px;margin:auto}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-bottom:30px
+}
+h1{font-size:27px;margin:0;letter-spacing:1px}
+.subtitle{color:#829bb8;font-size:13px;margin-top:8px}
+.connection{
+  border:1px solid #1eaa9b;
+  color:#5df5d0;background:#0d292b;
+  padding:10px 15px;border-radius:30px;
+  font-size:12px
+}
+.section-title{
+  color:#9bb2cd;font-size:12px;
+  letter-spacing:2px;margin:25px 0 14px
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px
+}
+.glass,.chart-card{
+  background:linear-gradient(145deg,rgba(26,48,76,.8),rgba(12,23,41,.85));
+  border:1px solid rgba(125,180,230,.18);
+  border-radius:18px;padding:22px;
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+  backdrop-filter:blur(15px)
+}
+.glass{position:relative;overflow:hidden}
+.glass:after{
+  content:"";position:absolute;
+  width:100px;height:100px;border-radius:50%;
+  right:-55px;top:-55px;background:rgba(60,190,255,.07)
+}
+.card-label{
+  color:#92a9c5;font-size:12px;
+  letter-spacing:1.2px;text-transform:uppercase
+}
+.value{
+  font-size:35px;font-weight:bold;
+  margin:18px 0 5px;color:#eaf7ff
+}
+.unit{font-size:14px;color:#8da7c3}
+.accent{color:#43d9ff}
+.purple{color:#bd9cff}
+.orange{color:#ffb36b}
+.green{color:#52e6b3}
+.classification{
+  font-size:21px;font-weight:bold;
+  margin:20px 0 8px
+}
+.status-note{font-size:12px;color:#8da7c3}
+.charts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:17px
+}
+.chart-card h3{
+  font-size:14px;color:#c9dcf1;
+  margin:0 0 20px
+}
+.chart-wrap{height:250px}
+.details{
+  margin-top:22px;
+  padding:18px 22px;
+  border:1px solid rgba(125,180,230,.15);
+  background:rgba(17,31,51,.7);
+  border-radius:15px;
+  color:#91a9c5;font-size:12px;
+  line-height:2
+}
+footer{
+  text-align:center;color:#617b98;
+  font-size:11px;margin-top:25px
+}
+.normal{color:#52e6b3}
+.caution{color:#f5dc64}
+.extreme-caution{color:#ffad64}
+.danger{color:#ff777e}
+.extreme-danger{color:#ca9aff}
+.error{color:#ff8c94}
+@media(max-width:600px){
+  body{padding:15px}
+  h1{font-size:21px}
+  .value{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <h1>PROJECT <span class="accent">HEAT 2.0 </span></h1>
+    <div class="subtitle">ESP32 ENVIRONMENT MONITORING SYSTEM</div>
+  </div>
+  <div class="connection" id="connection">● CONNECTING...</div>
+</header>
+
+<div class="section-title">LIVE ENVIRONMENTAL READINGS</div>
+
+<section class="grid">
+  <div class="glass">
+    <div class="card-label">Temperature</div>
+    <div class="value accent"><span id="temperature">--</span>°</div>
+    <div class="unit">Degrees Celsius</div>
+  </div>
+
+  <div class="glass">
+    <div class="card-label">Relative Humidity</div>
+    <div class="value purple"><span id="humidity">--</span>%</div>
+    <div class="unit">Air moisture level</div>
+  </div>
+
+  <div class="glass">
+    <div class="card-label">Heat Index</div>
+    <div class="value orange"><span id="heatIndex">--</span>°</div>
+    <div class="unit">Feels-like temperature</div>
+  </div>
+
+  <div class="glass">
+    <div class="card-label">Heat Classification</div>
+    <div class="classification" id="classification">--</div>
+    <div class="status-note" id="ledStatus">LED: --</div>
+  </div>
+
+  <div class="glass">
+    <div class="card-label">Wi-Fi Signal</div>
+    <div class="value green"><span id="wifi">--</span></div>
+    <div class="unit">Signal strength (dBm)</div>
+  </div>
+</section>
+
+<div class="section-title">ENVIRONMENTAL ANALYTICS</div>
+
+<section class="charts">
+  <div class="chart-card">
+    <h3>01 / TEMPERATURE TREND</h3>
+    <div class="chart-wrap"><canvas id="tempChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>02 / HUMIDITY TREND</h3>
+    <div class="chart-wrap"><canvas id="humidityChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>03 / HEAT INDEX TREND</h3>
+    <div class="chart-wrap"><canvas id="heatChart"></canvas></div>
+  </div>
+</section>
+
+<div class="details">
+  <div>LAST DATA UPDATE: <span id="lastUpdate">Waiting...</span></div>
+  <div>THINGSPEAK CHANNEL: 3612111</div>
+  <div>DATA SOURCE: ESP32 SENSOR SYSTEM</div>
+  <div id="message">Establishing data connection...</div>
+</div>
+
+<footer>
+  CLIMATE INTELLIGENCE SYSTEM · ESP32 · THINGSPEAK
+</footer>
+</div>
+
+<script>
+const CHANNEL_ID = "3612111";
+const API_URL =
+  `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=30`;
+
+const REFRESH_INTERVAL = 2000;
+
+function classify(value, code){
+  const n = Number(code);
+
+  if(code !== null && code !== undefined && code !== "" &&
+     Number.isInteger(n) && n >= 0 && n <= 4){
+    return n;
+  }
+
+  if(!Number.isFinite(value)) return -1;
+  if(value < 26.7) return 0;
+  if(value <= 32.1) return 1;
+  if(value <= 39.3) return 2;
+  if(value <= 51.6) return 3;
+  return 4;
+}
+
+const labels = [
+  "NORMAL",
+  "CAUTION",
+  "EXTREME CAUTION",
+  "DANGER",
+  "EXTREME DANGER"
+];
+
+const classes = [
+  "normal","caution","extreme-caution","danger","extreme-danger"
+];
+
+function makeChart(id,label,color){
+  return new Chart(document.getElementById(id),{
+    type:"line",
+    data:{
+      labels:[],
+      datasets:[{
+        label,
+        data:[],
+        borderColor:color,
+        backgroundColor:color,
+        borderWidth:2,
+        pointRadius:2,
+        tension:.35
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:false,
+      plugins:{
+        legend:{labels:{color:"#b9cce0"}}
+      },
+      scales:{
+        x:{
+          ticks:{color:"#829bb8",maxTicksLimit:6},
+          grid:{color:"rgba(130,160,190,.10)"}
+        },
+        y:{
+          ticks:{color:"#829bb8"},
+          grid:{color:"rgba(130,160,190,.10)"}
+        }
+      }
+    }
+  });
+}
+
+const tempChart=makeChart("tempChart","Temperature","#43d9ff");
+const humidityChart=makeChart("humidityChart","Humidity","#bd9cff");
+const heatChart=makeChart("heatChart","Heat Index","#ffad64");
+
+function updateChart(chart,labels,data){
+  chart.data.labels=labels;
+  chart.data.datasets[0].data=data;
+  chart.update();
+}
+
+async function refreshDashboard(){
+  const connection=document.getElementById("connection");
+  const message=document.getElementById("message");
+
+  try{
+    const response=await fetch(API_URL,{cache:"no-store"});
+    if(!response.ok) throw new Error("Unable to retrieve channel data.");
+
+    const result=await response.json();
+    const feeds=result.feeds || [];
+
+    const valid=feeds.filter(f=>
+      f.field1!==null && f.field1!=="" &&
+      f.field2!==null && f.field2!==""
+    );
+
+    if(!valid.length) throw new Error("No sensor readings available.");
+
+    const latest=valid[valid.length-1];
+
+    const temp=Number(latest.field1);
+    const hum=Number(latest.field2);
+    const wifi=Number(latest.field3);
+    const heat=Number(latest.field4);
+
+    if(!Number.isFinite(temp) || !Number.isFinite(hum))
+      throw new Error("Invalid sensor readings.");
+
+    const category=classify(heat,latest.field5);
+
+    document.getElementById("temperature").textContent=temp.toFixed(2);
+    document.getElementById("humidity").textContent=hum.toFixed(2);
+    document.getElementById("heatIndex").textContent=
+      Number.isFinite(heat)?heat.toFixed(2):"--";
+
+    const classification=document.getElementById("classification");
+    classification.textContent=category>=0?labels[category]:"--";
+    classification.className="classification "+
+      (category>=0?classes[category]:"");
+
+    const led=category===0?"GREEN":
+      category===1?"YELLOW":
+      category>=2?"RED":"--";
+
+    document.getElementById("ledStatus").textContent="LED STATUS: "+led;
+
+    document.getElementById("wifi").textContent=
+      Number.isFinite(wifi)?wifi.toFixed(0):"--";
+
+    document.getElementById("lastUpdate").textContent=
+      new Date(latest.created_at).toLocaleString();
+
+    connection.textContent="● SYSTEM ONLINE";
+    connection.style.color="#5df5d0";
+    connection.style.borderColor="#1eaa9b";
+    message.textContent="Live readings successfully received.";
+
+    const chartLabels=valid.map(f=>
+      new Date(f.created_at).toLocaleTimeString([],{
+        hour:"2-digit",minute:"2-digit"
+      })
+    );
+
+    updateChart(tempChart,chartLabels,valid.map(f=>Number(f.field1)));
+    updateChart(humidityChart,chartLabels,valid.map(f=>Number(f.field2)));
+    updateChart(heatChart,chartLabels,valid.map(f=>
+      f.field4===null||f.field4===""?null:Number(f.field4)
+    ));
+
+  }catch(error){
+    connection.textContent="● CONNECTION ERROR";
+    connection.style.color="#ff8c94";
+    connection.style.borderColor="#a94b58";
+    message.textContent=error.message;
+    message.className="error";
+  }
+}
+
+refreshDashboard();
+setInterval(refreshDashboard,REFRESH_INTERVAL);
+</script>
+</body>
+</html>
