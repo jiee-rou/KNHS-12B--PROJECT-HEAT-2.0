@@ -4,121 +4,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESP32 | Project Heat 2.0 </title>
+<title>Project Heat 2.0 | Paye 💜</title>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  
-/* ===== HEATBOT: CUTE PURPLE THEME ===== */
-
-#introScreen {
-  background: radial-gradient(
-    circle at center,
-    #30204f 0%,
-    #171329 55%,
-    #090b18 100%
-  );
-  color: #fff;
+<style>
+* {
+  box-sizing: border-box;
 }
 
-.heatbot {
-  position: relative;
-  width: 145px;
-  height: 155px;
-  margin: 20px auto;
-  background: linear-gradient(145deg, #e8d5ff, #a879e8);
-  border: 4px solid #f5eaff;
-  border-radius: 48% 48% 42% 42%;
-  box-shadow: 0 0 25px #b77aff, 0 0 60px #8b5cf6;
-  animation: heatbotBounce 1.8s ease-in-out infinite;
+body {
+  margin: 0;
+  padding: 25px;
+  background: #090b18;
+  color: #f5edff;
+  font-family: Arial, sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 10%, #37205255, transparent 35%),
+    radial-gradient(circle at 85% 80%, #492c7050, transparent 35%);
 }
 
-.heatbot::before {
-  content: "";
-  position: absolute;
-  width: 48px;
-  height: 15px;
-  background: #d7b8ff;
-  border-radius: 50%;
-  bottom: -13px;
-  left: 45px;
+.container {
+  max-width: 1150px;
+  margin: auto;
 }
 
-.heatbot .eyes {
+header {
   display: flex;
-  justify-content: center;
-  gap: 27px;
-  padding-top: 52px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
 }
 
-.heatbot .eye {
-  width: 17px;
-  height: 23px;
-  background: #49316f;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #fff;
+h1 {
+  margin: 0;
+  color: #d7b4ff;
+  font-size: 29px;
 }
 
-.heatbot .mouth {
-  width: 23px;
-  height: 11px;
-  border-bottom: 4px solid #8050a8;
-  border-radius: 50%;
-  margin: 13px auto;
+.subtitle {
+  color: #a99abb;
+  margin-top: 8px;
+  font-size: 13px;
 }
 
-.heatbot .cheek {
-  position: absolute;
-  top: 91px;
-  width: 17px;
-  height: 9px;
-  background: #ff9fca;
-  border-radius: 50%;
+.connection {
+  padding: 10px 15px;
+  border: 1px solid #7656a0;
+  border-radius: 30px;
+  color: #c9a9f3;
+  font-size: 12px;
+  background: #211a34;
 }
 
-.heatbot .cheek.left { left: 20px; }
-.heatbot .cheek.right { right: 20px; }
-
-.heatbot .antenna {
-  position: absolute;
-  width: 5px;
-  height: 24px;
-  background: #d7b8ff;
-  top: -25px;
-  left: 66px;
-  border-radius: 5px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
 }
 
-.heatbot .antenna::before {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  background: #ffb5df;
-  border-radius: 50%;
-  top: -10px;
-  left: -5px;
-  box-shadow: 0 0 12px #ff9fca;
+.card {
+  padding: 22px;
+  border: 1px solid #45335e;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1d1930, #111525);
+  box-shadow: 0 8px 25px #0005;
+  transition: .3s;
 }
 
-@keyframes heatbotBounce {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-13px) rotate(2deg); }
+.card:hover {
+  border-color: #b98aff;
+  transform: translateY(-4px);
+  box-shadow: 0 0 22px #a879e833;
 }
 
-  
-/* ===== PAYE'S ADORABLE APPEARANCE ===== */
+.card-label {
+  color: #b5a5c9;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-value {
+  margin-top: 13px;
+  color: #e4caff;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.unit {
+  font-size: 15px;
+  color: #a99abb;
+}
+
+.classification {
+  margin-top: 15px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.normal { color: #55e5b4; }
+.caution { color: #f5d36b; }
+.extreme { color: #ffad68; }
+.danger { color: #ff747e; }
+.extreme-danger { color: #ff536b; }
+
+.section-title {
+  color: #d7b4ff;
+  margin: 32px 0 15px;
+  font-size: 18px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.chart-card {
+  min-height: 270px;
+}
+
+.chart-card canvas {
+  width: 100% !important;
+  max-height: 220px;
+}
+
+.status-info {
+  color: #b9a8ce;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #817491;
+  font-size: 11px;
+  margin: 35px 0 90px;
+}
+
+/* ===== PAYE INTRO SCREEN ===== */
 
 #introScreen {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
-  background: radial-gradient(circle, #39245f, #171329 65%, #090b18);
-  color: white;
-  transition: opacity .8s ease, visibility .8s ease;
+  background: radial-gradient(circle, #40245f, #19132d 60%, #090b18);
+  transition: opacity .8s, visibility .8s;
 }
 
 #introScreen.hide {
@@ -129,129 +168,13 @@
 
 .paye-intro {
   padding: 25px;
-  animation: payeWelcome 1s ease both;
+  animation: welcome 1s ease;
 }
 
-.paye {
-  position: relative;
-  width: 150px;
-  height: 145px;
-  margin: 35px auto 28px;
-  border: 4px solid #f8eaff;
-  border-radius: 48% 48% 43% 43%;
-  background: linear-gradient(145deg, #f0dfff, #b88af2 65%, #9462d8);
-  box-shadow: 0 0 25px #c28aff, 0 0 65px #8955d8;
-  animation: payeFloat 2s ease-in-out infinite;
-}
-
-.paye-antenna {
-  position: absolute;
-  top: -35px;
-  left: 62px;
-  color: #ffb6df;
-  font-size: 25px;
-  animation: payeWiggle 1.5s ease-in-out infinite;
-}
-
-.paye-ear {
-  position: absolute;
-  top: 50px;
-  width: 18px;
-  height: 32px;
-  background: #d6b3ff;
-  border: 3px solid #f8eaff;
-  border-radius: 12px;
-}
-
-.paye-ear.left { left: -17px; }
-.paye-ear.right { right: -17px; }
-
-.paye-face {
-  position: relative;
-  padding-top: 45px;
-}
-
-.paye-eyes {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  color: #53317b;
-  font-size: 25px;
-}
-
-.paye-blush {
-  position: absolute;
-  top: 80px;
-  left: 15px;
-  right: 15px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.paye-blush i {
-  width: 19px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ff9fca;
-  box-shadow: 0 0 10px #ff9fca;
-}
-
-.paye-mouth {
-  margin-top: 2px;
-  color: #74459e;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-.paye-arm {
-  position: absolute;
-  top: 82px;
-  width: 28px;
-  height: 17px;
-  border-radius: 20px;
-  background: #d6b3ff;
-  border: 2px solid #f8eaff;
-}
-
-.paye-arm.left {
-  left: -23px;
-  transform: rotate(25deg);
-}
-
-.paye-arm.right {
-  right: -26px;
-  top: 58px;
-  width: 30px;
-  height: 30px;
-  color: #ffb6df;
-  font-size: 22px;
-  text-align: center;
-  line-height: 27px;
-  animation: payeWave .7s ease-in-out infinite alternate;
-  transform-origin: bottom left;
-}
-
-.paye-feet {
-  position: absolute;
-  bottom: -16px;
-  left: 35px;
-  right: 35px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.paye-feet i {
-  width: 25px;
-  height: 18px;
-  border-radius: 50%;
-  background: #9c6bd7;
-  border: 3px solid #f8eaff;
-}
-
-.paye-intro h1 {
+.paye-intro h2 {
   color: #e6c8ff;
   font-size: 36px;
-  margin: 18px 0 8px;
+  margin: 25px 0 8px;
   text-shadow: 0 0 18px #b77aff;
 }
 
@@ -259,73 +182,143 @@
   color: #e4d7f5;
 }
 
-.paye-loading {
-  margin-top: 25px;
+.intro-caption {
   color: #c9a9f3;
   font-size: 13px;
+  margin-top: 25px;
 }
 
-.paye-spinner {
-  width: 23px;
-  height: 23px;
-  margin: 13px auto;
+.intro-spinner {
+  width: 25px;
+  height: 25px;
   border: 3px solid #604581;
   border-top-color: #e5c7ff;
   border-radius: 50%;
-  animation: payeSpin .8s linear infinite;
+  margin: 15px auto;
+  animation: spin .8s linear infinite;
 }
 
 #skipIntro {
-  margin-top: 15px;
   padding: 11px 25px;
+  margin-top: 12px;
   border: 1px solid #d7b8ff;
   border-radius: 30px;
   color: white;
   background: #8757bd;
   cursor: pointer;
-  box-shadow: 0 0 15px #a879e8;
 }
 
-@keyframes payeFloat {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(2deg); }
+/* ===== PAYE ROBOT ===== */
+
+.paye {
+  position: relative;
+  width: 145px;
+  height: 140px;
+  margin: 40px auto 25px;
+  border: 4px solid #f8eaff;
+  border-radius: 48% 48% 43% 43%;
+  background: linear-gradient(145deg, #f0dfff, #b88af2 65%, #9462d8);
+  box-shadow: 0 0 25px #c28aff, 0 0 60px #8955d8;
+  animation: float 1.8s ease-in-out infinite;
 }
 
-@keyframes payeWave {
-  from { transform: rotate(-15deg); }
-  to { transform: rotate(35deg); }
+.paye .antenna {
+  position: absolute;
+  top: -36px;
+  left: 56px;
+  color: #ffacd8;
+  font-size: 27px;
+  animation: wiggle 1.5s infinite;
 }
 
-@keyframes payeWiggle {
-  0%, 100% { transform: rotate(-12deg); }
-  50% { transform: rotate(12deg); }
+.paye .eyes {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding-top: 45px;
+  color: #53317b;
+  font-size: 25px;
 }
 
-@keyframes payeSpin {
-  to { transform: rotate(360deg); }
+.paye .blush {
+  position: absolute;
+  top: 83px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
 }
 
-@keyframes payeWelcome {
-  from { opacity: 0; transform: translateY(25px) scale(.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.paye .blush span {
+  width: 20px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff9fca;
+  box-shadow: 0 0 10px #ff9fca;
 }
 
+.paye .mouth {
+  color: #74459e;
+  font-size: 25px;
+  margin-top: 3px;
+}
+
+.paye .arm {
+  position: absolute;
+  top: 65px;
+  width: 27px;
+  height: 17px;
+  border-radius: 20px;
+  background: #d6b3ff;
+  border: 2px solid #f8eaff;
+}
+
+.paye .arm.left {
+  left: -22px;
+  transform: rotate(25deg);
+}
+
+.paye .arm.right {
+  right: -25px;
+  top: 50px;
+  width: 29px;
+  height: 29px;
+  animation: wave .5s ease-in-out infinite alternate;
+  transform-origin: bottom left;
+}
+
+.paye .feet {
+  position: absolute;
+  bottom: -16px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.paye .feet span {
+  width: 24px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9c6bd7;
+  border: 3px solid #f8eaff;
+}
 
 /* ===== PAYE DASHBOARD COMPANION ===== */
 
 #payeCompanion {
   position: fixed;
-  bottom: 18px;
-  left: 18px;
+  bottom: 17px;
+  left: 15px;
   z-index: 1000;
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
   pointer-events: none;
 }
 
 #payeMessage {
-  max-width: 190px;
+  max-width: 200px;
   padding: 11px 14px;
   margin-bottom: 65px;
   border: 1px solid #c9a4ff;
@@ -340,7 +333,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: payeStroll 7s ease-in-out infinite alternate;
+  animation: stroll 7s ease-in-out infinite alternate;
 }
 
 .paye-mini {
@@ -351,14 +344,14 @@
   border-radius: 46% 46% 42% 42%;
   background: linear-gradient(145deg, #efdfff, #a875e5);
   box-shadow: 0 0 20px #b77aff;
-  animation: payeMiniBounce .65s ease-in-out infinite alternate;
   text-align: center;
+  animation: miniBounce .65s ease-in-out infinite alternate;
 }
 
 .mini-antenna {
   position: absolute;
   top: -19px;
-  left: 25px;
+  left: 24px;
   color: #ffacd8;
   font-size: 16px;
 }
@@ -388,258 +381,181 @@
   font-weight: bold;
 }
 
-@keyframes payeStroll {
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes wave {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(35deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+
+@keyframes stroll {
   from { transform: translateX(0); }
   to { transform: translateX(90px); }
 }
 
-@keyframes payeMiniBounce {
+@keyframes miniBounce {
   from { transform: translateY(0) rotate(-4deg); }
   to { transform: translateY(-7px) rotate(4deg); }
 }
 
-@media (max-width: 600px) {
-  #payeCompanion {
-    bottom: 10px;
-    left: 8px;
-  }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:28px;
-  color:#e8f4ff;
-  font-family:Arial,sans-serif;
-  background:
-    radial-gradient(circle at 10% 10%,#142b50 0,transparent 35%),
-    radial-gradient(circle at 90% 80%,#251747 0,transparent 35%),
-    #070d19;
+@keyframes welcome {
+  from { opacity: 0; transform: translateY(25px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.container{max-width:1250px;margin:auto}
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-  margin-bottom:30px
-}
-h1{font-size:27px;margin:0;letter-spacing:1px}
-.subtitle{color:#829bb8;font-size:13px;margin-top:8px}
-.connection{
-  border:1px solid #1eaa9b;
-  color:#5df5d0;background:#0d292b;
-  padding:10px 15px;border-radius:30px;
-  font-size:12px
-}
-.section-title{
-  color:#9bb2cd;font-size:12px;
-  letter-spacing:2px;margin:25px 0 14px
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:17px
-}
-.glass,.chart-card{
-  background:linear-gradient(145deg,rgba(26,48,76,.8),rgba(12,23,41,.85));
-  border:1px solid rgba(125,180,230,.18);
-  border-radius:18px;padding:22px;
-  box-shadow:0 12px 35px rgba(0,0,0,.25);
-  backdrop-filter:blur(15px)
-}
-.glass{position:relative;overflow:hidden}
-.glass:after{
-  content:"";position:absolute;
-  width:100px;height:100px;border-radius:50%;
-  right:-55px;top:-55px;background:rgba(60,190,255,.07)
-}
-.card-label{
-  color:#92a9c5;font-size:12px;
-  letter-spacing:1.2px;text-transform:uppercase
-}
-.value{
-  font-size:35px;font-weight:bold;
-  margin:18px 0 5px;color:#eaf7ff
-}
-.unit{font-size:14px;color:#8da7c3}
-.accent{color:#43d9ff}
-.purple{color:#bd9cff}
-.orange{color:#ffb36b}
-.green{color:#52e6b3}
-.classification{
-  font-size:21px;font-weight:bold;
-  margin:20px 0 8px
-}
-.status-note{font-size:12px;color:#8da7c3}
-.charts{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  gap:17px
-}
-.chart-card h3{
-  font-size:14px;color:#c9dcf1;
-  margin:0 0 20px
-}
-.chart-wrap{height:250px}
-.details{
-  margin-top:22px;
-  padding:18px 22px;
-  border:1px solid rgba(125,180,230,.15);
-  background:rgba(17,31,51,.7);
-  border-radius:15px;
-  color:#91a9c5;font-size:12px;
-  line-height:2
-}
-footer{
-  text-align:center;color:#617b98;
-  font-size:11px;margin-top:25px
-}
-.normal{color:#52e6b3}
-.caution{color:#f5dc64}
-.extreme-caution{color:#ffad64}
-.danger{color:#ff777e}
-.extreme-danger{color:#ca9aff}
-.error{color:#ff8c94}
-@media(max-width:600px){
-  body{padding:15px}
-  h1{font-size:21px}
-  .value{font-size:30px}
+
+@media(max-width:600px) {
+  body { padding: 14px; }
+  h1 { font-size: 23px; }
+  .card-value { font-size: 29px; }
+  #payeCompanion { left: 8px; bottom: 10px; }
 }
 </style>
 </head>
 
-<body> 
+<body>
 
-<!-- PAYE: PROJECT HEAT 2.0 MASCOT -->
+<!-- PAYE INTRODUCTION -->
+
 <div id="introScreen">
   <div class="paye-intro">
+
     <div class="paye">
-      <div class="paye-antenna">♥</div>
-      <div class="paye-ear left"></div>
-      <div class="paye-ear right"></div>
-
-      <div class="paye-face">
-        <div class="paye-eyes">
-          <span>✦</span>
-          <span>✦</span>
-        </div>
-        <div class="paye-blush">
-          <i></i><i></i>
-        </div>
-        <div class="paye-mouth">ᴗ</div>
-      </div>
-
-      <div class="paye-arm left"></div>
-      <div class="paye-arm right">♡</div>
-      <div class="paye-feet"><i></i><i></i></div>
+      <div class="antenna">♥</div>
+      <div class="eyes"><span>✦</span><span>✦</span></div>
+      <div class="blush"><span></span><span></span></div>
+      <div class="mouth">ᴗ</div>
+      <div class="arm left"></div>
+      <div class="arm right">♡</div>
+      <div class="feet"><span></span><span></span></div>
     </div>
 
-    <h1>Hi! I'm Paye! 💜</h1>
-    <p>Your little  climate companion.</p>
-    <div class="paye-loading">Getting your classroom data ready...</div>
-    <div class="paye-spinner"></div>
+    <h2>Hi! I'm Paye! 💜</h2>
+    <p>Your little classroom climate companion.</p>
+    <div class="intro-caption">Getting your classroom data ready...</div>
+    <div class="intro-spinner"></div>
     <button id="skipIntro">Let's go! ✨</button>
+
   </div>
 </div>
 
-  
+<!-- DASHBOARD -->
+
 <div class="container">
 
 <header>
   <div>
-    <h1>PROJECT <span class="accent">HEAT 2.0 </span></h1>
-    <div class="subtitle">ESP32 ENVIRONMENT MONITORING SYSTEM</div>
+    <h1>💜 PROJECT HEAT 2.0</h1>
+    <div class="subtitle">ESP32 Classroom Temperature & Heat Index Monitoring</div>
   </div>
   <div class="connection" id="connection">● CONNECTING...</div>
 </header>
 
-<div class="section-title">LIVE ENVIRONMENTAL READINGS</div>
+<div class="grid">
 
-<section class="grid">
-  <div class="glass">
+  <div class="card">
     <div class="card-label">Temperature</div>
-    <div class="value accent"><span id="temperature">--</span>°</div>
-    <div class="unit">Degrees Celsius</div>
+    <div class="card-value"><span id="temperature">--</span> <span class="unit">°C</span></div>
   </div>
 
-  <div class="glass">
-    <div class="card-label">Relative Humidity</div>
-    <div class="value purple"><span id="humidity">--</span>%</div>
-    <div class="unit">Air moisture level</div>
+  <div class="card">
+    <div class="card-label">Humidity</div>
+    <div class="card-value"><span id="humidity">--</span> <span class="unit">%</span></div>
   </div>
 
-  <div class="glass">
+  <div class="card">
     <div class="card-label">Heat Index</div>
-    <div class="value orange"><span id="heatIndex">--</span>°</div>
-    <div class="unit">Feels-like temperature</div>
+    <div class="card-value"><span id="heatIndex">--</span> <span class="unit">°C</span></div>
+    <div id="classification" class="classification">Waiting...</div>
   </div>
 
-  <div class="glass">
-    <div class="card-label">Heat Classification</div>
-    <div class="classification" id="classification">--</div>
-    <div class="status-note" id="ledStatus">LED: --</div>
+  <div class="card">
+    <div class="card-label">LED Indicator</div>
+    <div class="card-value" id="ledStatus">--</div>
+    <div class="status-info">Based on heat-index classification</div>
   </div>
 
-  <div class="glass">
-    <div class="card-label">Wi-Fi Signal</div>
-    <div class="value green"><span id="wifi">--</span></div>
-    <div class="unit">Signal strength (dBm)</div>
-  </div>
-</section>
+</div>
 
-<div class="section-title">ENVIRONMENTAL ANALYTICS</div>
+<h3 class="section-title">📊 Classroom Monitoring Trends</h3>
 
-<section class="charts">
-  <div class="chart-card">
-    <h3>01 / TEMPERATURE TREND</h3>
-    <div class="chart-wrap"><canvas id="tempChart"></canvas></div>
+<div class="chart-grid">
+
+  <div class="card chart-card">
+    <div class="card-label">Temperature Trend</div>
+    <canvas id="tempChart"></canvas>
   </div>
 
-  <div class="chart-card">
-    <h3>02 / HUMIDITY TREND</h3>
-    <div class="chart-wrap"><canvas id="humidityChart"></canvas></div>
+  <div class="card chart-card">
+    <div class="card-label">Humidity Trend</div>
+    <canvas id="humidityChart"></canvas>
   </div>
 
-  <div class="chart-card">
-    <h3>03 / HEAT INDEX TREND</h3>
-    <div class="chart-wrap"><canvas id="heatChart"></canvas></div>
+  <div class="card chart-card">
+    <div class="card-label">Heat Index Trend</div>
+    <canvas id="heatChart"></canvas>
   </div>
-</section>
 
-<div class="details">
-  <div>LAST DATA UPDATE: <span id="lastUpdate">Waiting...</span></div>
-  <div>THINGSPEAK CHANNEL: 3612111</div>
-  <div>DATA SOURCE: ESP32 SENSOR SYSTEM</div>
-  <div id="message">Establishing data connection...</div>
+</div>
+
+<h3 class="section-title">📡 System Information</h3>
+
+<div class="card">
+  <div class="status-info">
+    <div>Wi-Fi Signal: <strong id="wifi">--</strong> dBm</div>
+    <div>Last Sensor Update: <strong id="lastUpdate">Waiting...</strong></div>
+    <div>System Message: <strong id="message">Connecting to ThingSpeak...</strong></div>
+    <div>Dashboard Refresh: <strong>2 seconds</strong></div>
+  </div>
 </div>
 
 <footer>
-  CLIMATE INTELLIGENCE SYSTEM · ESP32 · THINGSPEAK
+  PROJECT HEAT 2.0 | ESP32 SMART CLASSROOM MONITORING SYSTEM<br>
+  Meet Paye, your little classroom climate companion 💜
 </footer>
+
+</div>
+
+<!-- PAYE DASHBOARD COMPANION -->
+
+<div id="payeCompanion">
+  <div id="payeMessage">Hi again! Let's check the classroom! 💜</div>
+
+  <div class="paye-walk">
+    <div class="paye-mini">
+      <div class="mini-antenna">♥</div>
+      <div class="mini-eyes" id="payeEyes">✦　✦</div>
+      <div class="mini-cheeks">●　●</div>
+      <div class="mini-mouth" id="payeMouth">ᴗ</div>
+    </div>
+    <span class="paye-name">Paye ♡</span>
+  </div>
 </div>
 
 <script>
+
+// ===== THINGSPEAK SETTINGS =====
+
 const CHANNEL_ID = "3612111";
+
 const API_URL =
   `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=30`;
 
+// Dashboard refresh: 2 seconds
 const REFRESH_INTERVAL = 2000;
 
-function classify(value, code){
-  const n = Number(code);
-
-  if(code !== null && code !== undefined && code !== "" &&
-     Number.isInteger(n) && n >= 0 && n <= 4){
-    return n;
-  }
-
-  if(!Number.isFinite(value)) return -1;
-  if(value < 26.7) return 0;
-  if(value <= 32.1) return 1;
-  if(value <= 39.3) return 2;
-  if(value <= 51.6) return 3;
-  return 4;
-}
+// ===== CLASSIFICATION =====
 
 const labels = [
   "NORMAL",
@@ -650,203 +566,284 @@ const labels = [
 ];
 
 const classes = [
-  "normal","caution","extreme-caution","danger","extreme-danger"
+  "normal",
+  "caution",
+  "extreme",
+  "danger",
+  "extreme-danger"
 ];
 
-function makeChart(id,label,color){
-  return new Chart(document.getElementById(id),{
-    type:"line",
-    data:{
-      labels:[],
-      datasets:[{
-        label,
-        data:[],
-        borderColor:color,
-        backgroundColor:color,
-        borderWidth:2,
-        pointRadius:2,
-        tension:.35
+function classify(heat, field5) {
+
+  const code = Number(field5);
+
+  if (field5 !== null && field5 !== "" &&
+      Number.isInteger(code) && code >= 0 && code <= 4) {
+    return code;
+  }
+
+  if (!Number.isFinite(heat)) return -1;
+
+  if (heat < 26.7) return 0;
+  if (heat < 32.2) return 1;
+  if (heat < 39.4) return 2;
+  if (heat < 51.7) return 3;
+
+  return 4;
+}
+
+// ===== CHART SETTINGS =====
+
+const chartOptions = {
+  responsive: true,
+  maintainAspectRatio: true,
+  animation: false,
+  plugins: {
+    legend: {
+      labels: { color: "#d8c6ed" }
+    }
+  },
+  scales: {
+    x: {
+      ticks: { color: "#a99abb" },
+      grid: { color: "#ffffff12" }
+    },
+    y: {
+      ticks: { color: "#a99abb" },
+      grid: { color: "#ffffff12" }
+    }
+  }
+};
+
+function createChart(id, label) {
+
+  return new Chart(document.getElementById(id), {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [{
+        label: label,
+        data: [],
+        borderColor: "#b98aff",
+        backgroundColor: "#b98aff22",
+        fill: true,
+        tension: 0.35,
+        pointRadius: 2
       }]
     },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      animation:false,
-      plugins:{
-        legend:{labels:{color:"#b9cce0"}}
-      },
-      scales:{
-        x:{
-          ticks:{color:"#829bb8",maxTicksLimit:6},
-          grid:{color:"rgba(130,160,190,.10)"}
-        },
-        y:{
-          ticks:{color:"#829bb8"},
-          grid:{color:"rgba(130,160,190,.10)"}
-        }
-      }
-    }
+    options: chartOptions
   });
+
 }
 
-const tempChart=makeChart("tempChart","Temperature","#43d9ff");
-const humidityChart=makeChart("humidityChart","Humidity","#bd9cff");
-const heatChart=makeChart("heatChart","Heat Index","#ffad64");
+const tempChart = createChart("tempChart", "Temperature °C");
+const humidityChart = createChart("humidityChart", "Humidity %");
+const heatChart = createChart("heatChart", "Heat Index °C");
 
-function updateChart(chart,labels,data){
-  chart.data.labels=labels;
-  chart.data.datasets[0].data=data;
-  chart.update();
+function updateChart(chart, chartLabels, values) {
+  chart.data.labels = chartLabels;
+  chart.data.datasets[0].data = values;
+  chart.update("none");
 }
 
-async function refreshDashboard(){
-  const connection=document.getElementById("connection");
-  const message=document.getElementById("message");
+// ===== PAYE REACTIONS =====
 
-  try{
-    const response=await fetch(API_URL,{cache:"no-store"});
-    if(!response.ok) throw new Error("Unable to retrieve channel data.");
+function updatePaye(category) {
 
-    const result=await response.json();
-    const feeds=result.feeds || [];
+  const message = document.getElementById("payeMessage");
+  const eyes = document.getElementById("payeEyes");
+  const mouth = document.getElementById("payeMouth");
 
-    const valid=feeds.filter(f=>
-      f.field1!==null && f.field1!=="" &&
-      f.field2!==null && f.field2!==""
+  if (category === 0) {
+    message.textContent = "Yay! Our classroom feels comfortable! 💜";
+    eyes.textContent = "✦　✦";
+    mouth.textContent = "ᴗ";
+  }
+
+  else if (category === 1) {
+    message.textContent = "It's getting a little warm! Stay hydrated! 💧";
+    eyes.textContent = "•　•";
+    mouth.textContent = "o";
+  }
+
+  else if (category === 2) {
+    message.textContent = "Ooh! It's getting quite hot! Take care! 🌸";
+    eyes.textContent = "◕　◕";
+    mouth.textContent = "﹏";
+  }
+
+  else if (category >= 3) {
+    message.textContent = "Oh no! It's very hot! Please take precautions! 💗";
+    eyes.textContent = "×　×";
+    mouth.textContent = "﹏";
+  }
+
+  else {
+    message.textContent = "Waiting for classroom readings... 💜";
+    eyes.textContent = "✦　✦";
+    mouth.textContent = "ᴗ";
+  }
+
+}
+
+// ===== DASHBOARD UPDATE =====
+
+async function refreshDashboard() {
+
+  const connection = document.getElementById("connection");
+  const message = document.getElementById("message");
+
+  try {
+
+    const response = await fetch(API_URL, { cache: "no-store" });
+
+    if (!response.ok) {
+      throw new Error("Unable to retrieve channel data.");
+    }
+
+    const result = await response.json();
+    const feeds = result.feeds || [];
+
+    const valid = feeds.filter(f =>
+      f.field1 !== null && f.field1 !== "" &&
+      f.field2 !== null && f.field2 !== ""
     );
 
-    if(!valid.length) throw new Error("No sensor readings available.");
+    if (!valid.length) {
+      throw new Error("No sensor readings available.");
+    }
 
-    const latest=valid[valid.length-1];
+    const latest = valid[valid.length - 1];
 
-    const temp=Number(latest.field1);
-    const hum=Number(latest.field2);
-    const wifi=Number(latest.field3);
-    const heat=Number(latest.field4);
+    const temp = Number(latest.field1);
+    const hum = Number(latest.field2);
+    const wifi = Number(latest.field3);
+    const heat = Number(latest.field4);
 
-    if(!Number.isFinite(temp) || !Number.isFinite(hum))
+    if (!Number.isFinite(temp) || !Number.isFinite(hum)) {
       throw new Error("Invalid sensor readings.");
+    }
 
-    const category=classify(heat,latest.field5);
+    const category = classify(heat, latest.field5);
 
-  
-// ===== PAYE'S HEAT INDEX REACTIONS =====
-const payeMessage = document.getElementById("payeMessage");
-const payeEyes = document.querySelector(".mini-eyes");
-const payeMouth = document.querySelector(".mini-mouth");
+    // Update Paye
+    updatePaye(category);
 
-if (category === 0) {
-  payeMessage.textContent = "Yay! it feels so comfortable! 💜";
-  payeEyes.textContent = "✦　✦";
-  payeMouth.textContent = "ᴗ";
-}
-else if (category === 1) {
-  payeMessage.textContent = "init-init na mahal, inom daghang tubig! 💧";
-  payeEyes.textContent = "•　•";
-  payeMouth.textContent = "o";
-}
-else if (category === 2) {
-  payeMessage.textContent = "Ooh! Kainit ba! amping mahal 🌸";
-  payeEyes.textContent = "◕　◕";
-  payeMouth.textContent = "﹏";
-}
-else if (category >= 3) {
-  payeMessage.textContent = "Oh no! init na kaayo! Please take precautions! 💗";
-  payeEyes.textContent = "×　×";
-  payeMouth.textContent = "﹏";
-}
-else {
-  payeMessage.textContent = "Waiting for classroom readings... 💜";
-}
+    // Update readings
+    document.getElementById("temperature").textContent =
+      temp.toFixed(2);
 
+    document.getElementById("humidity").textContent =
+      hum.toFixed(2);
 
-    document.getElementById("temperature").textContent=temp.toFixed(2);
-    document.getElementById("humidity").textContent=hum.toFixed(2);
-    document.getElementById("heatIndex").textContent=
-      Number.isFinite(heat)?heat.toFixed(2):"--";
+    document.getElementById("heatIndex").textContent =
+      Number.isFinite(heat) ? heat.toFixed(2) : "--";
 
-    const classification=document.getElementById("classification");
-    classification.textContent=category>=0?labels[category]:"--";
-    classification.className="classification "+
-      (category>=0?classes[category]:"");
+    // Update classification
+    const classification =
+      document.getElementById("classification");
 
-    const led=category===0?"GREEN":
-      category===1?"YELLOW":
-      category>=2?"RED":"--";
+    classification.textContent =
+      category >= 0 ? labels[category] : "--";
 
-    document.getElementById("ledStatus").textContent="LED STATUS: "+led;
+    classification.className =
+      "classification " +
+      (category >= 0 ? classes[category] : "");
 
-    document.getElementById("wifi").textContent=
-      Number.isFinite(wifi)?wifi.toFixed(0):"--";
+    // LED status
+    const led = category === 0 ? "GREEN" :
+      category === 1 ? "YELLOW" :
+      category >= 2 ? "RED" : "--";
 
-    document.getElementById("lastUpdate").textContent=
+    document.getElementById("ledStatus").textContent = led;
+
+    // Wi-Fi
+    document.getElementById("wifi").textContent =
+      Number.isFinite(wifi) ? wifi.toFixed(0) : "--";
+
+    // Timestamp
+    document.getElementById("lastUpdate").textContent =
       new Date(latest.created_at).toLocaleString();
 
-    connection.textContent="● SYSTEM ONLINE";
-    connection.style.color="#5df5d0";
-    connection.style.borderColor="#1eaa9b";
-    message.textContent="Live readings successfully received.";
+    // Connection
+    connection.textContent = "● SYSTEM ONLINE";
+    connection.style.color = "#5df5d0";
+    connection.style.borderColor = "#1eaa9b";
 
-    const chartLabels=valid.map(f=>
-      new Date(f.created_at).toLocaleTimeString([],{
-        hour:"2-digit",minute:"2-digit"
+    message.textContent = "Live readings successfully received.";
+    message.className = "";
+
+    // Charts
+    const chartLabels = valid.map(f =>
+      new Date(f.created_at).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
       })
     );
 
-    updateChart(tempChart,chartLabels,valid.map(f=>Number(f.field1)));
-    updateChart(humidityChart,chartLabels,valid.map(f=>Number(f.field2)));
-    updateChart(heatChart,chartLabels,valid.map(f=>
-      f.field4===null||f.field4===""?null:Number(f.field4)
-    ));
+    updateChart(
+      tempChart,
+      chartLabels,
+      valid.map(f => Number(f.field1))
+    );
 
-  }catch(error){
-    connection.textContent="● CONNECTION ERROR";
-    connection.style.color="#ff8c94";
-    connection.style.borderColor="#a94b58";
-    message.textContent=error.message;
-    message.className="error";
-    
-payeMessage.textContent = "Oops! nawalang signal. hulat rako diri! 💜";
-payeEyes.textContent = "•　•";
-payeMouth.textContent = "﹏";
+    updateChart(
+      humidityChart,
+      chartLabels,
+      valid.map(f => Number(f.field2))
+    );
+
+    updateChart(
+      heatChart,
+      chartLabels,
+      valid.map(f =>
+        f.field4 === null || f.field4 === ""
+          ? null
+          : Number(f.field4)
+      )
+    );
 
   }
+
+  catch(error) {
+
+    connection.textContent = "● CONNECTION ERROR";
+    connection.style.color = "#ff8c94";
+    connection.style.borderColor = "#a94b58";
+
+    message.textContent = error.message;
+    message.className = "error";
+
+    document.getElementById("payeMessage").textContent =
+      "Oops! I can't reach the sensor data. I'll wait here! 💜";
+
+    document.getElementById("payeEyes").textContent = "•　•";
+    document.getElementById("payeMouth").textContent = "﹏";
+
+  }
+
 }
 
-  
 // ===== PAYE INTRODUCTION =====
-const payeIntro = document.getElementById("introScreen");
-const payeSkip = document.getElementById("skipIntro");
+
+const intro = document.getElementById("introScreen");
 
 function closePayeIntro() {
-  payeIntro.classList.add("hide");
+  intro.classList.add("hide");
 }
 
-payeSkip.addEventListener("click", closePayeIntro);
+document.getElementById("skipIntro")
+  .addEventListener("click", closePayeIntro);
 
-// Automatically reveal the dashboard after 5 seconds
 setTimeout(closePayeIntro, 5000);
 
+// ===== START DASHBOARD =====
 
 refreshDashboard();
-setInterval(refreshDashboard,REFRESH_INTERVAL);
+
+setInterval(refreshDashboard, REFRESH_INTERVAL);
+
 </script>
-
-  
-<!-- PAYE: DASHBOARD COMPANION -->
-<div id="payeCompanion">
-  <div id="payeMessage">Hi again! Let's check the classroom! 💜</div>
-
-  <div class="paye-walk">
-    <div class="paye-mini">
-      <div class="mini-antenna">♥</div>
-      <div class="mini-eyes">✦　✦</div>
-      <div class="mini-cheeks">●　●</div>
-      <div class="mini-mouth">ᴗ</div>
-    </div>
-    <span class="paye-name">Paye ♡</span>
-  </div>
-</div>
 
 </body>
 </html>
